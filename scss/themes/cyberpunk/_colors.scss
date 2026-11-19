@@ -1,0 +1,73 @@
+// Cyberpunk theme
+$-colors: (
+    // Accents
+    accent-azure: #00f0ffd9,         // links: neon cyan
+    accent-blue: #e3175f,            // selection and focus: hot pink (white text stays readable)
+    accent-blue10: #e3175f4d,
+    accent-blue30: #e3175f73,
+    accent-blue50: #e3175f99,
+    accent-gold: #ffb800d9,
+    accent-green: #39ff8cd9,         // neon green
+    accent-orange: #ff6b1ad9,
+    accent-red: #ff003ce5,           // alarm red
+    accent-teal: #00e5ffe5,
+    accent-white: #fff,              // keep: used for focus borders and icons on selected rows
+    accent-wood-dark: #996b6f,
+    accent-wood: #cc7a52e5,
+    accent-yellow: #fcee0acc,        // signature yellow
+    accent-highlight: #fcee0a33,     // search-match highlight
+
+    // Text and overlays: cyan-tinted instead of pure white
+    fill-primary: #e6fbffe5,
+    fill-secondary: #c8f6ff8c,
+    fill-tertiary: #c8f6ff4d,
+    fill-quarternary: #00f0ff1f,
+    fill-quinary: #00f0ff0f,
+    fill-senary: #00f0ff08,
+
+    // Surfaces: near-black with a blue tint, darkest at the top
+    color-background: #0a0b14,
+    color-background30: #0a0b144d,
+    color-background50: #0a0b1480,
+    color-background70: #0a0b14b2,
+    color-tabbar: #06070d,
+    color-toolbar: #0e1020,
+    color-sidepane: #11132a,
+    color-button: #1a1c33,
+    color-menu: #10122294,
+
+    // Lines and controls
+    color-border: #00f0ff38,         // thin cyan trim
+    color-border50: #00f0ff1c,
+    color-panedivider: #00f0ff2e,    // faint cyan dividers -- pink is kept for selection
+    color-control: #e6fbff,
+    color-stripe: #00f0ff0a,
+
+    // States
+    color-invalid: #ff3b5c,
+    color-invalid-background: #3d0a16,
+
+    // Scrollbars
+    color-scrollbar: #ff2a6d99,
+    color-scrollbar-hover: #ff2a6d,
+    color-scrollbar-background: transparent,
+
+    // Tag colors: full saturation
+    tag-blue: #00a8ffd9,
+    tag-gray: #8a94a6cc,
+    tag-green: #39ff14d9,
+    tag-indigo: #5b5bff,
+    tag-magenta: #ff2a6dd9,
+    tag-orange: #ff6b1acc,
+    tag-plum: #c4007a,
+    tag-purple: #b026ffe5,
+    tag-red: #ff003ce5,
+    tag-teal: #00f0ff,
+    tag-yellow: #fcee0abf,
+);
+
+@media (prefers-color-scheme: dark) {
+    :root[zoteroTheme="cyberpunk"] {
+        @include derive-colors($-colors);
+    }
+}

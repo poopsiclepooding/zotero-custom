@@ -62,6 +62,7 @@ const xpcomFilesAll = [
 	'isbn',
 	'preferencePanes',
 	'uiProperties',
+	'uiThemes',
 ];
 
 /** XPCOM files to be loaded only for local translation and DB access **/

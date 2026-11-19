@@ -45,6 +45,15 @@
 					</radiogroup>
 				</hbox>
 			</groupbox>
+			
+			<hbox align="center">
+				<label data-l10n-id="preferences-theme" control="ui-theme-menu"/>
+				<menulist id="ui-theme-menu" preference="extensions.zotero.uiTheme" native="true">
+					<menupopup>
+						<menuitem data-l10n-id="preferences-theme-default" value="default"/>
+					</menupopup>
+				</menulist>
+			</hbox>
 		
 			<hbox align="center">
 				<label value="&zotero.bibliography.locale.label;" control="locale-menu"/>

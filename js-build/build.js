@@ -3,6 +3,7 @@ const colors = require('colors/safe');
 const getBrowserify = require('./browserify');
 const getCopy = require('./copy');
 const getJS = require('./js');
+const getThemes = require('./themes');
 const getSass = require('./sass');
 const getSymlinks = require('./symlinks');
 const getReader = require('./reader');
@@ -29,6 +30,9 @@ if (require.main === module) {
 			// where what was a symlink before, now is compiled, resulting in polluting source files
 			onSuccess(await cleanUp(signatures));
 			
+			// Must run before Sass, which imports the generated scss/themes/_all.scss
+			const themeResult = await getThemes();
+
 			const results = await Promise.all([
 				getBrowserify(signatures),
 				getCopy(copyDirs.map(d => `${d}/**`), { ignore: ignoreMask }, signatures),
@@ -42,7 +46,7 @@ if (require.main === module) {
 			]);
 
 			await writeSignatures(signatures);
-			for (const result of results) {
+			for (const result of [themeResult, ...results]) {
 				onSuccess(result);
 			}
 			const t2 = Date.now();

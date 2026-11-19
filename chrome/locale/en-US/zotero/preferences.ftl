@@ -49,6 +49,22 @@ preferences-color-scheme-light =
 preferences-color-scheme-dark =
     .label = Dark
 
+preferences-theme = Theme:
+preferences-theme-default =
+    .label = Default
+preferences-theme-cyberpunk =
+    .label = Cyberpunk
+preferences-theme-gruvbox-dark =
+    .label = Gruvbox Dark
+preferences-theme-nord =
+    .label = Nord
+preferences-theme-dracula =
+    .label = Dracula
+preferences-theme-catppuccin-mocha =
+    .label = Catppuccin Mocha
+preferences-theme-solarized-light =
+    .label = Solarized Light
+
 preferences-item-pane-header = Item Pane Header:
 preferences-item-pane-header-style = Header Citation Style:
 preferences-item-pane-header-locale = Header Language:

@@ -29,7 +29,8 @@ async function getReader(signatures) {
 			await exec(
 				`cd ${tmpDir}`
 				+ ` && (test -f ${filename} || curl -f ${url} -o ${filename})`
-				+ ` && unzip ${filename} zotero/* -d ${targetDir}`
+				// using zotero/** to allow windows to match all subdirectories, linux ignores second * 
+				+ ` && unzip ${filename} zotero/** -d ${targetDir}`
 			);
 
 			// Move the contents of zotero/ up a level (not in the shell, whose glob
@@ -38,6 +39,9 @@ async function getReader(signatures) {
 				await fs.move(path.join(targetDir, 'zotero', entry), path.join(targetDir, entry));
 			}
 			await fs.remove(path.join(targetDir, 'zotero'));
+			if (!await fs.pathExists(path.join(targetDir, 'pdf', 'build', 'pdf.mjs'))) {
+				throw new Error('Downloaded reader build is missing pdf/build/pdf.mjs');
+			}
 		}
 		catch (e) {
 			if (!e.message?.includes('The requested URL returned error: 403')) {
@@ -47,7 +51,7 @@ async function getReader(signatures) {
 			// The reader's npm scripts use POSIX shell syntax, which cmd.exe (npm's default
 			// script shell on Windows) can't run
 			await exec('npm run build:zotero --script-shell=bash', { cwd: modulePath });
-			if (!fs.pathExists(path.join(modulePath, 'build', 'zotero', 'pdf', 'build', 'pdf.mjs'))) {
+			if (!await fs.pathExists(path.join(modulePath, 'build', 'zotero', 'pdf', 'build', 'pdf.mjs'))) {
 				throw new Error('pdf.js build failed to produce output');
 			}
 			await fs.copy(path.join(modulePath, 'build', 'zotero'), targetDir);

@@ -19,6 +19,7 @@ if (require.main === module) {
 			await getClean(path.join(ROOT, '.signatures.json'));
 			await getClean(path.join(ROOT, 'reader/build'));
 			await getClean(path.join(ROOT, 'document-worker/build'));
+			await getClean(path.join(ROOT, 'scss', 'themes', '_all.scss'));
 			await getClean(path.join(ROOT, 'note-editor/build'));
 		} catch (err) {
 			process.exitCode = 1;

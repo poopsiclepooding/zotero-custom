@@ -29,7 +29,8 @@ async function getZoteroNoteEditor(signatures) {
 			await exec(
 				`cd ${tmpDir}`
 				+ ` && (test -f ${filename} || curl -f ${url} -o ${filename})`
-				+ ` && unzip ${filename} zotero/* -d ${targetDir}`
+				// using zotero/** to allow windows to match all subdirectories, linux ignores second * 
+				+ ` && unzip ${filename} zotero/** -d ${targetDir}`
 			);
 
 			// Move the contents of zotero/ up a level (not in the shell, whose glob

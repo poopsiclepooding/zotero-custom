@@ -22,6 +22,12 @@ const copyDirs = [
 						// triggering false-positive test results with mismatched URIs
 ];
 
+// list of themes files that need to be complied to build
+const themesFiles = [
+	'scss/themes/**/*',
+	'!scss/themes/_all.scss'
+];
+
 // list of files from root folder to symlink
 const symlinkFiles = [
 	'chrome.manifest',
@@ -113,6 +119,7 @@ const scssFiles = [
 	'chrome/skin/default/zotero/**/*.scss'
 ];
 
+
 const ftlFileBaseNames = [
 	'zotero',
 	'preferences',
@@ -130,6 +137,7 @@ module.exports = {
 	dirs,
 	symlinkDirs,
 	copyDirs,
+	themesFiles,
 	symlinkFiles,
 	browserifyConfigs,
 	jsFiles,

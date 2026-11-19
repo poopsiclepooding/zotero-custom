@@ -1,0 +1,146 @@
+@font-face {
+    font-family: "Rajdhani";
+    src: url("chrome://zotero/skin/themes/cyberpunk/fonts/Rajdhani-Regular.woff2") format("woff2");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Rajdhani";
+    src: url("chrome://zotero/skin/themes/cyberpunk/fonts/Rajdhani-SemiBold.woff2") format("woff2");
+    font-weight: 600 700;
+}
+
+@keyframes cyberpunk-glitch {
+    0% { text-shadow: none; }
+    20% { text-shadow: -1px 0 var(--accent-red), 1px 0 var(--accent-azure); }
+    40% { text-shadow: 1px 0 var(--accent-red), -1px 0 var(--accent-azure); }
+    60% { text-shadow: none; }
+    100% { text-shadow: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[zoteroTheme="cyberpunk"] {
+        // Font
+        font-family: 'Rajdhani', system-ui, sans-serif;
+
+        // Yellow focus rings -- the Windows focus ring reads this variable
+        // (windows-focus-ring mixin, _mixins.scss:304)
+        // Kept above the nested rules: Sass warns about declarations placed after them
+        --color-focus-outer-border: var(--accent-yellow);
+
+        // Form controls take their font from the browser by default, not from
+        // their parent, so tell them to inherit
+        input, textarea, button, menulist, select {
+            font-family: inherit;
+        }
+
+        // Square corners
+        * {
+            border-radius: 0 !important;
+        }
+
+        // Some things oughta stay round
+        .completion-swatch,
+        radio .radio-check {
+            border-radius: 50% !important;
+        }
+
+        // Branding: hide the app logo in the title bar (win/_titleBar.scss:51)
+        .titlebar-icon-container {
+            display: none;
+        }
+
+        // Menu bar: uppercase labels, pink hover
+        #main-menubar > menu {
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+
+            &[_moz-menuactive] {
+                background-color: var(--accent-blue30);
+                color: var(--accent-yellow);
+            }
+        }
+
+        // Neon line under the title bar, pink to cyan
+        #zotero-title-bar {
+            border-bottom: 1px solid transparent;
+            border-image: linear-gradient(90deg, var(--accent-blue), var(--accent-azure)) 1;
+        }
+
+        // Tabs (_tabBar.scss:159)
+        .tab {
+            transition: background-color 0.1s ease-out, box-shadow 0.1s ease-out;
+
+            &.selected {
+                background: var(--material-toolbar);
+                box-shadow: inset 0 -2px 0 var(--accent-yellow);
+            }
+
+            &:not(.selected):hover {
+                box-shadow: inset 0 -1px 0 var(--accent-azure);
+            }
+        }
+
+        // Item and collection rows (_virtualized-table.scss:107)
+        .virtualized-table .row.selected {
+            // Fade out to the right instead of a solid block
+            background: linear-gradient(90deg, var(--accent-blue), #e3175f40);
+            box-shadow: inset 3px 0 0 var(--accent-yellow);
+        }
+
+        // Glow only when the list has focus, so you can still tell which pane is active
+        .virtualized-table:focus-within .row.selected {
+            box-shadow: inset 3px 0 0 var(--accent-yellow), inset 0 0 12px var(--accent-blue50);
+        }
+
+        // Unfocused selection: faint pink instead of the stock grey
+        .virtualized-table:not(:focus-within) .row.selected {
+            background: linear-gradient(90deg, #e3175f4d, transparent);
+            color: var(--fill-primary);
+            box-shadow: inset 3px 0 0 #fcee0a80;
+        }
+
+        // Column headers (_virtualized-table.scss:238)
+        .virtualized-table-header {
+            .cell {
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                font-size: 0.9em;
+                color: var(--accent-azure);
+            }
+        }
+
+        // Default buttons on Windows: stock hover/active are hardcoded blue
+        // (win/components/_button.scss:18-23)
+        button[default]:not([disabled]) {
+            &:hover {
+                --color-form-element-background: #e3175fe6;
+            }
+
+            &:active {
+                --color-form-element-background: #e3175fcc;
+            }
+        }
+
+        // Effect: scanlines over the library pane
+        #zotero-pane {
+            position: relative;
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+                pointer-events: none; // never block clicks
+                background: repeating-linear-gradient(to bottom, transparent 0 2px, #00f0ff08 2px 3px);
+            }
+        }
+
+        // Effect: glitch on tab hover, skipped for users who turned off animations
+        @media (prefers-reduced-motion: no-preference) {
+            .tab:hover .tab-name {
+                animation: cyberpunk-glitch 0.3s steps(1) 1;
+            }
+        }
+    }
+}

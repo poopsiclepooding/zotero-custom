@@ -29,6 +29,7 @@ var { FilePicker } = ChromeUtils.importESModule('chrome://zotero/content/modules
 
 Zotero_Preferences.General = {
 	_openURLResolvers: null,
+	_uiThemeObserver: null,
 
 	init: function () {
 		// JS-based strings
@@ -57,10 +58,23 @@ Zotero_Preferences.General = {
 		this._initItemPaneHeaderUI();
 		this._updateFileHandlerUI();
 		this._initEbookFontFamilyMenu();
+		this._initUIThemeMenu();
 		this._initAutoDisableToolCheckbox();
+
+		// Disable color scheme while a theme is active
+		this._updateColorSchemeUI();
+		this._uiThemeObserver = Zotero.Prefs.registerObserver(
+			'uiTheme',
+			() => this._updateColorSchemeUI()
+		);
 	},
 
 	uninit: function () {
+		// Remove the observer so it doesn't outlive the window
+		if (this._uiThemeObserver) {
+			Zotero.Prefs.unregisterObserver(this._uiThemeObserver);
+			this._uiThemeObserver = null;
+		}
 	},
 
 	_getAutomaticLocaleMenuLabel: function () {
@@ -541,6 +555,27 @@ Zotero_Preferences.General = {
 			menuitem.style.fontFamily = `'${font.replace(/'/g, "\\'")}'`;
 			popup.append(menuitem);
 		}
+	},
+
+	// Add a menu item for each theme in themes.json
+	_initUIThemeMenu() {
+		let menulist = document.getElementById('ui-theme-menu');
+		let popup = menulist.menupopup;
+
+		for (let theme of Zotero.UIThemes.getThemes()) {
+			let menuitem = document.createXULElement('menuitem');
+			menuitem.value = theme.id;
+			// Fallback label for themes without a string
+			menuitem.label = theme.id.charAt(0).toUpperCase() + theme.id.slice(1);
+			menuitem.setAttribute('data-l10n-id', `preferences-theme-${theme.id}`);
+			popup.append(menuitem);
+		}
+	},
+
+	// Color scheme is forced by the theme, so lock it
+	_updateColorSchemeUI() {
+		let radiogroup = document.getElementById('color-scheme');
+		radiogroup.disabled = Zotero.Prefs.get('uiTheme') !== 'default';
 	},
 
 	_initAutoDisableToolCheckbox() {

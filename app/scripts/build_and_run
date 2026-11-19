@@ -87,7 +87,7 @@ elif [ "`uname`" = "Linux" ]; then
 	else
 		command="Zotero_linux-x86_64/zotero"
 	fi
-elif [ "`uname -o 2> /dev/null`" = "Cygwin" ]; then
+elif [[ "`uname -o 2> /dev/null`" =~ ^(Cygwin|Msys)$ ]]; then
 	command="Zotero_win-x64/zotero.exe"
 else
 	echo "Unknown platform" >&2

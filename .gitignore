@@ -4,3 +4,5 @@ build/
 .signatures.json
 tmp
 app/win/codesign
+BASICS.md
+scss/themes/_all.scss

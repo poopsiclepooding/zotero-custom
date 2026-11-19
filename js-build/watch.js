@@ -3,9 +3,10 @@ const fs = require('fs-extra');
 const chokidar = require('chokidar');
 const multimatch = require('multimatch');
 const { exec } = require('child_process');
-const { dirs, jsFiles, scssFiles, ignoreMask, copyDirs, symlinkFiles } = require('./config');
+const { dirs, themesFiles, jsFiles, scssFiles, ignoreMask, copyDirs, symlinkFiles } = require('./config');
 const { debounce, envCheckTrue, onSuccess, onError, getSignatures, writeSignatures, cleanUp, formatDirsForMatcher } = require('./utils');
 const getJS = require('./js');
+const getThemes = require('./themes');
 const getSass = require('./sass');
 const getCopy = require('./copy');
 const getSymlinks = require('./symlinks');
@@ -86,6 +87,10 @@ async function processFile(path) {
 			result = await getJS(path, { ignore: ignoreMask }, signatures);
 			onSuccess(await cleanUp(signatures));
 		}
+		let themeResult = null;
+		if (multimatch(path, themesFiles).length) {
+			themeResult = await getThemes();
+		}
 		if (!result) {
 			for (var i = 0; i < scssFiles.length; i++) {
 				if (multimatch(path, scssFiles[i]).length) {
@@ -99,6 +104,18 @@ async function processFile(path) {
 		}
 		if (!result && multimatch(path, symlinks).length) {
 			result = await getSymlinks(path, { nodir: true }, signatures);
+		}
+		if (themeResult) {
+			if (!result && themeResult.scssChanged) {
+				result = await getSass(scssFiles[0], { ignore: ignoreMask });
+			}
+			if (result) {
+				onSuccess(themeResult);
+				result.outFiles = (result.outFiles || []).concat(themeResult.outFiles);
+			}
+			else {
+				result = themeResult;
+			}
 		}
 	}
 	catch (err) {
@@ -209,6 +226,9 @@ async function getWatch() {
 	
 	let mutex = { batch: new Set(), isLocked: false };
 	const debouncedProcessFiles = debounce(() => processFiles(mutex));
+	const debouncedCleanUp = debounce(async () => {
+		onSuccess(await cleanUp(signatures));
+	});
 
 	let watcher = chokidar.watch(source, { cwd: ROOT, ignoreInitial: true })
 	.on('change', (path) => {
@@ -217,9 +237,12 @@ async function getWatch() {
 	.on('add', (path) => {
 		batchProcessFiles(path, mutex, debouncedProcessFiles);
 	})
-	.on('unlink', debounce(async () => {
-		onSuccess(await cleanUp(signatures));
-	}));
+	.on('unlink', (path) => {
+		if (multimatch(path, themesFiles).length) {
+			batchProcessFiles(path, mutex, debouncedProcessFiles);
+		}
+		debouncedCleanUp();
+	});
 
 	watcher.add(source);
 	console.log(`Watching files for changes (omni updates ${shouldAddOmni ? 'enabled' : 'disabled'})...`);

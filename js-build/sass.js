@@ -5,6 +5,7 @@ const sass = require('sass');
 const globby = require('globby');
 const path = require('path');
 const fs = require('fs-extra');
+const getThemes = require('./themes');
 const { getSignatures, writeSignatures, cleanUp, compareSignatures, getFileSignature, onSuccess, onError, onProgress, getPathRelativeTo } = require('./utils');
 const { scssFiles, ignoreMask } = require('./config');
 const sassRender = universalify.fromCallback(sass.render);
@@ -78,6 +79,8 @@ module.exports = getSass;
 if (require.main === module) {
 	(async () => {
 		try {
+			onSuccess(await getThemes());
+
 			const signatures = await getSignatures();
 			for (var i = 0; i < scssFiles.length; i++) {
 				onSuccess(await getSass(scssFiles[i], { ignore: ignoreMask }, signatures));

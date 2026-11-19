@@ -263,6 +263,9 @@ const { CommandLineOptions } = ChromeUtils.importESModule("chrome://zotero/conte
 		
 		await Zotero.Prefs.init();
 		Zotero.Debug.init(options && options.forceDebugLog, options?.debugFile);
+
+		// Load the themes
+		await Zotero.UIThemes.init();
 		
 		for (let [deprecatedName, name] of options?.deprecatedFlags || []) {
 			Zotero.warn(`-${deprecatedName} is deprecated -- use -${name} instead`);
