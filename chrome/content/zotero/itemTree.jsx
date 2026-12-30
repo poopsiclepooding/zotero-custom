@@ -606,6 +606,10 @@ class ItemTreeRowProvider {
 				val = row.numNotes() || 0;
 				break;
 
+			case 'fileType':
+				val = row.getFileType();
+				break;
+
 			case 'date':
 				val = row.ref.getField('date', true, true);
 				if (val) {
@@ -2405,6 +2409,7 @@ var ItemTree = class ItemTree extends LibraryTree {
 		row.lastRead = row.isItem ? treeRow.ref.getItemLastRead() : "";
 		row.addedBy = row.isItem ? treeRow.getAddedBy() : "";
 		row.lastModifiedBy = row.isItem ? treeRow.getLastModifiedBy() : "";
+		row.fileType = row.isItem ? treeRow.getFileType() : "";
 		row.title = treeRow.getDisplayTitle();
 		
 		const columns = this.getColumns();

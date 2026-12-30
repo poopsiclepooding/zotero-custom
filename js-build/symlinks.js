@@ -17,20 +17,31 @@ const ROOT = path.resolve(__dirname, '..');
 async function getSymlinks(source, options, signatures) {
 	const t1 = Date.now();
 	const files = await globby(source, Object.assign({ cwd: ROOT }, options ));
-	const filesDonePreviously = [];
-	for (const [f, signature] of Object.entries(signatures)) {
-		if ('isSymlinked' in signature && signature.isSymlinked) {
+	const filesToProcess = [];
+	for (let f of files) {
+		if (signatures[f]?.isSymlinked) {
+			let dest = path.join('build', f);
 			try {
-				await fs.access(path.join('build', f), fs.constants.F_OK);
-				// file found in signatures and build/ dir, skip
-				filesDonePreviously.push(f);
-			} catch (_) {
-				// file not found, needs symlinking
+				if (isWindows) {
+					// Files are copied on Windows, so recopy if the source changed.
+					// Directories (symlinkDirs) are only checked for existence.
+					let [srcStat, destStat] = await Promise.all([fs.stat(f), fs.stat(dest)]);
+					if (!srcStat.isFile()
+							|| (srcStat.mtimeMs <= destStat.mtimeMs && srcStat.size === destStat.size)) {
+						continue;
+					}
+				}
+				else {
+					await fs.access(dest, fs.constants.F_OK);
+					continue;
+				}
+			}
+			catch (_) {
+				// not in build/, needs symlinking/copying
 			}
 		}
+		filesToProcess.push(f);
 	}
-
-	const filesToProcess = files.filter(f => !filesDonePreviously.includes(f));
 	const filesProcessedCount = filesToProcess.length;
 
 	var f;

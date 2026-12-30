@@ -55,6 +55,22 @@ Zotero.PreferencePanes = {
 			helpURL: 'https://www.zotero.org/support/preferences/sync',
 		},
 		{
+			id: 'zotero-prefpane-backup',
+			label: 'preferences-pane-backup',
+			image: 'chrome://zotero/skin/20/universal/sync.svg',
+			src: 'chrome://zotero/content/preferences/preferences_backup.xhtml',
+			scripts: ['chrome://zotero/content/preferences/preferences_backup.js'],
+			defaultXUL: true,
+		},
+		{
+			id: 'zotero-prefpane-ai',
+			label: 'preferences-pane-ai',
+			image: 'chrome://zotero/skin/20/universal/magic-wand.svg',
+			src: 'chrome://zotero/content/preferences/preferences_ai.xhtml',
+			scripts: ['chrome://zotero/content/preferences/preferences_ai.js'],
+			defaultXUL: true,
+		},
+		{
 			id: 'zotero-prefpane-export',
 			label: 'zotero.preferences.prefpane.export',
 			image: 'chrome://zotero/skin/20/universal/export.svg',

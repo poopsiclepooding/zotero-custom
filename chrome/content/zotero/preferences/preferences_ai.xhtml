@@ -1,0 +1,94 @@
+<vbox id="zotero-prefpane-ai"
+	onload="Zotero_Preferences.AI.init()">
+	<groupbox>
+		<label><html:h2 data-l10n-id="preferences-ai-provider-heading"/></label>
+		<description data-l10n-id="preferences-ai-provider-description"/>
+
+		<separator/>
+
+		<hbox align="center">
+			<label class="ai-label" data-l10n-id="preferences-ai-base-url" control="ai-base-url"/>
+			<html:input id="ai-base-url" type="text" preference="extensions.zotero.ai.baseURL" style="flex: 1"/>
+		</hbox>
+		<hbox align="center">
+			<label class="ai-label" data-l10n-id="preferences-ai-api-key" control="ai-key-llm"/>
+			<html:input id="ai-key-llm" type="password" style="flex: 1"/>
+			<button data-l10n-id="preferences-ai-key-save"
+				oncommand="Zotero_Preferences.AI.saveKey('llm')"/>
+			<button id="ai-test-key" data-l10n-id="preferences-ai-key-test"
+				oncommand="Zotero_Preferences.AI.testLLMKey()"/>
+		</hbox>
+		<description id="ai-llm-status"/>
+	</groupbox>
+
+	<groupbox>
+		<label><html:h2 data-l10n-id="preferences-ai-models-heading"/></label>
+		<description data-l10n-id="preferences-ai-models-description"/>
+
+		<separator/>
+
+		<richlistbox id="ai-models-list" style="height: 10em"
+			onselect="Zotero_Preferences.AI.onModelSelect()"/>
+		<hbox align="center">
+			<html:input id="ai-model-add" type="text" list="ai-model-suggestions" style="flex: 1"
+				data-l10n-id="preferences-ai-model-add-input"/>
+			<html:datalist id="ai-model-suggestions"/>
+			<button data-l10n-id="preferences-ai-model-add"
+				oncommand="Zotero_Preferences.AI.addModel()"/>
+			<button id="ai-model-remove" data-l10n-id="preferences-ai-model-remove" disabled="true"
+				oncommand="Zotero_Preferences.AI.removeModel()"/>
+		</hbox>
+		<hbox align="center">
+			<label class="ai-label" data-l10n-id="preferences-ai-default-model" control="ai-default-model"/>
+			<menulist id="ai-default-model" native="true"
+				oncommand="Zotero_Preferences.AI.onDefaultModelSelect()">
+				<menupopup/>
+			</menulist>
+		</hbox>
+	</groupbox>
+
+	<groupbox>
+		<label><html:h2 data-l10n-id="preferences-ai-connections-heading"/></label>
+		<description data-l10n-id="preferences-ai-connections-description"/>
+
+		<separator/>
+
+		<!-- values must match ids in Zotero.AI.Connections.SERVICES -->
+		<hbox align="center">
+			<label class="ai-label" data-l10n-id="preferences-ai-web-search" control="ai-web-search"/>
+			<menulist id="ai-web-search" native="true" preference="extensions.zotero.ai.webSearch.provider">
+				<menupopup>
+					<menuitem value="" data-l10n-id="preferences-ai-provider-none"/>
+					<menuitem value="serper" label="Serper"/>
+					<menuitem value="tavily" label="Tavily"/>
+					<menuitem value="exa" label="Exa"/>
+				</menupopup>
+			</menulist>
+		</hbox>
+		<hbox align="center">
+			<label class="ai-label" data-l10n-id="preferences-ai-paper-search" control="ai-paper-search"/>
+			<menulist id="ai-paper-search" native="true" preference="extensions.zotero.ai.paperSearch.source">
+				<menupopup>
+					<menuitem value="openalex" label="OpenAlex"/>
+					<menuitem value="semanticScholar" label="Semantic Scholar"/>
+				</menupopup>
+			</menulist>
+		</hbox>
+		<hbox align="center">
+			<label class="ai-label" data-l10n-id="preferences-ai-scraper" control="ai-scraper"/>
+			<menulist id="ai-scraper" native="true" preference="extensions.zotero.ai.scraper.provider">
+				<menupopup>
+					<menuitem value="builtin" data-l10n-id="preferences-ai-provider-builtin"/>
+					<menuitem value="jina" label="Jina Reader"/>
+					<menuitem value="zenrows" label="ZenRows"/>
+				</menupopup>
+			</menulist>
+		</hbox>
+
+		<separator/>
+
+		<label><html:h3 data-l10n-id="preferences-ai-keys-heading"/></label>
+		<!-- One row per non-LLM service, built by _buildKeyRows() -->
+		<vbox id="ai-keys"/>
+	</groupbox>
+</vbox>

@@ -1,1 +1,10 @@
 @import "colors";
+
+@media (prefers-color-scheme: dark) {
+    :root[zoteroTheme="gruvbox-dark"] {
+        // Branding: hide the app logo in the title bar (win/_titleBar.scss:51)
+        .titlebar-icon-container {
+            display: none;
+        }
+    }
+}

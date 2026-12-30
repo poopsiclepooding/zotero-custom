@@ -95,6 +95,10 @@ class ItemTreeRow {
 		return '';
 	}
 
+	getFileType() {
+		return '';
+	}
+
 	getDisplayTitle() {
 		return '';
 	}
@@ -248,6 +252,35 @@ class ZoteroItemTreeRow extends ItemTreeRow {
 			Zotero.debug(e, 1);
 			return '';
 		}
+	}
+
+	/**
+	 * Get the value for the File Type column: the uppercased file extension for a file
+	 * attachment, or the distinct extensions of the child attachments for a regular item
+	 *
+	 * @return {String}
+	 */
+	getFileType() {
+		if (!(this.ref instanceof Zotero.Item)) {
+			return '';
+		}
+		let getType = (item) => {
+			if (!item.isFileAttachment()) {
+				return '';
+			}
+			// Read the extension from the raw path -- .attachmentFilename can throw for
+			// linked-file paths that came from another OS
+			let matches = (item.attachmentPath || '').match(/\.([A-Za-z0-9]{1,10})$/);
+			return matches ? matches[1].toUpperCase() : item.attachmentContentType;
+		};
+		if (this.ref.isAttachment()) {
+			return getType(this.ref);
+		}
+		if (!this.ref.isRegularItem()) {
+			return '';
+		}
+		let types = Zotero.Items.get(this.ref.getAttachments()).map(getType).filter(Boolean);
+		return [...new Set(types)].join(', ');
 	}
 
 	getDisplayTitle() {

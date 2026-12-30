@@ -66,9 +66,6 @@ pref("extensions.zotero.feeds.defaultTTL", 1);
 pref("extensions.zotero.feeds.defaultCleanupReadAfter", 3);
 pref("extensions.zotero.feeds.defaultCleanupUnreadAfter", 30);
 
-pref("extensions.zotero.backup.numBackups", 2);
-pref("extensions.zotero.backup.interval", 1440);
-
 pref("extensions.zotero.vacuum.interval", 14);  // days
 pref("extensions.zotero.vacuum.freelistThreshold", 10);  // percentage of free pages to trigger
 
@@ -88,6 +85,20 @@ pref("extensions.zotero.uiTheme.savedColorScheme", -1);
 pref("extensions.zotero.itemPaneHeader", "title");
 pref("extensions.zotero.itemPaneHeader.bibEntry.style", "http://www.zotero.org/styles/apa");
 pref("extensions.zotero.itemPaneHeader.bibEntry.locale", "");
+
+// Backups
+pref("extensions.zotero.backup.numBackups", 2);
+pref("extensions.zotero.backup.interval", 1440);
+pref("extensions.zotero.backup.cloud.targets", "[]");
+
+// AI assistant
+pref("extensions.zotero.ai.baseURL", "https://openrouter.ai/api/v1");
+pref("extensions.zotero.ai.model", "");
+pref("extensions.zotero.ai.models.allowed", "[]");
+pref("extensions.zotero.ai.webSearch.provider", "");
+pref("extensions.zotero.ai.paperSearch.source", "openalex");
+pref("extensions.zotero.ai.scraper.provider", "builtin");
+
 
 //Tag Selector
 pref("extensions.zotero.tagSelector.showAutomatic", true);
@@ -191,6 +202,7 @@ pref("extensions.zotero.sync.reminder.setUp.lastDisplayed", 0);
 pref("extensions.zotero.sync.reminder.autoSync.enabled", true);
 pref("extensions.zotero.sync.reminder.autoSync.lastDisplayed", 0);
 pref("extensions.zotero.sync.keyStoreMigrateAlertLastShown", 0);
+
 
 // Proxy
 pref("extensions.zotero.proxies.autoRecognize", true);

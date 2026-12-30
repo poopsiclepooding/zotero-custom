@@ -63,6 +63,12 @@ const xpcomFilesAll = [
 	'preferencePanes',
 	'uiProperties',
 	'uiThemes',
+	'backup/backup',
+	'backup/providers',
+	'backup/providers/s3',
+	'backup/providers/local',
+	'ai/core',
+	'ai/connections',
 ];
 
 /** XPCOM files to be loaded only for local translation and DB access **/

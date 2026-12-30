@@ -1,0 +1,75 @@
+<vbox id="zotero-prefpane-backup"
+	onload="Zotero_Preferences.Backup.init()"
+	onunload="Zotero_Preferences.Backup.uninit()">
+	<groupbox>
+		<label><html:h2 data-l10n-id="preferences-backup-heading"/></label>
+		<description data-l10n-id="preferences-backup-description"/>
+
+		<separator/>
+
+		<hbox align="center">
+			<label data-l10n-id="preferences-backup-target" control="backup-target-menu"/>
+			<menulist id="backup-target-menu" native="true"
+				oncommand="Zotero_Preferences.Backup.onTargetSelect()">
+				<menupopup/>
+			</menulist>
+			<button id="backup-add" data-l10n-id="preferences-backup-add"
+				oncommand="Zotero_Preferences.Backup.newTarget()"/>
+			<button id="backup-remove" data-l10n-id="preferences-backup-remove"
+				oncommand="Zotero_Preferences.Backup.removeTarget()"/>
+		</hbox>
+
+		<separator/>
+
+		<vbox id="backup-form" hidden="true">
+			<hbox align="center">
+				<label class="backup-label" data-l10n-id="preferences-backup-name" control="backup-name"/>
+				<html:input id="backup-name" style="flex: 1"/>
+			</hbox>
+			<hbox align="center">
+				<label class="backup-label" data-l10n-id="preferences-backup-interval" control="backup-interval"/>
+				<html:input id="backup-interval" type="number" min="5" step="5" style="width: 7em"/>
+				<checkbox id="backup-enabled" data-l10n-id="preferences-backup-enabled" native="true"/>
+			</hbox>
+
+			<separator class="thin"/>
+
+			<hbox align="center">
+				<label class="backup-label" data-l10n-id="preferences-backup-s3-endpoint" control="backup-endpoint"/>
+				<html:input id="backup-endpoint" style="flex: 1"/>
+			</hbox>
+			<hbox align="center">
+				<label class="backup-label" data-l10n-id="preferences-backup-s3-region" control="backup-region"/>
+				<html:input id="backup-region" style="flex: 1"/>
+			</hbox>
+			<hbox align="center">
+				<label class="backup-label" data-l10n-id="preferences-backup-s3-bucket" control="backup-bucket"/>
+				<html:input id="backup-bucket" style="flex: 1"/>
+			</hbox>
+			<hbox align="center">
+				<label class="backup-label" data-l10n-id="preferences-backup-s3-prefix" control="backup-prefix"/>
+				<html:input id="backup-prefix" style="flex: 1"/>
+			</hbox>
+			<hbox align="center">
+				<label class="backup-label" data-l10n-id="preferences-backup-s3-access-key" control="backup-access-key"/>
+				<html:input id="backup-access-key" style="flex: 1"/>
+			</hbox>
+			<hbox align="center">
+				<label class="backup-label" data-l10n-id="preferences-backup-s3-secret-key" control="backup-secret-key"/>
+				<html:input id="backup-secret-key" type="password" style="flex: 1"/>
+			</hbox>
+
+			<separator/>
+
+			<hbox align="center">
+				<button id="backup-save" data-l10n-id="preferences-backup-save"
+					oncommand="Zotero_Preferences.Backup.save()"/>
+				<button id="backup-now" data-l10n-id="preferences-backup-now"
+					oncommand="Zotero_Preferences.Backup.backUpNow()"/>
+				<button id="backup-restore" data-l10n-id="preferences-backup-restore"
+					oncommand="Zotero_Preferences.Backup.restore()"/>
+			</hbox>
+			<description id="backup-status"/>
+		</vbox>
+	</groupbox>
+</vbox>

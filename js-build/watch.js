@@ -232,10 +232,10 @@ async function getWatch() {
 
 	let watcher = chokidar.watch(source, { cwd: ROOT, ignoreInitial: true })
 	.on('change', (path) => {
-		batchProcessFiles(path, mutex, debouncedProcessFiles);
+		batchProcessFiles(path.replace(/\\/g, '/'), mutex, debouncedProcessFiles);
 	})
 	.on('add', (path) => {
-		batchProcessFiles(path, mutex, debouncedProcessFiles);
+		batchProcessFiles(path.replace(/\\/g, '/'), mutex, debouncedProcessFiles);
 	})
 	.on('unlink', (path) => {
 		if (multimatch(path, themesFiles).length) {

@@ -466,6 +466,7 @@ items-table-cell-notes =
 items-column-added-by = Added By
 items-column-modified-by = Modified By
 items-column-last-read = Last Read
+items-column-file-type = File Type
 
 report-error =
     .label = Report Error…

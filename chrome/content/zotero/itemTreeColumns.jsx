@@ -84,6 +84,15 @@ const COLUMNS = [
 		zoteroPersist: ["width", "hidden", "sortDirection"]
 	},
 	{
+		dataKey: "fileType",
+		disabledIn: ["feeds", "feed"],
+		showInColumnPicker: true,
+		dependsOnChildren: true,
+		label: "items-column-file-type",
+		flex: 1,
+		zoteroPersist: ["width", "hidden", "sortDirection"]
+	},
+	{
 		dataKey: "date",
 		defaultIn: ["feeds", "feed"],
 		sortReverse: true,
